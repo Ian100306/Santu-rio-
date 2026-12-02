@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#b8935a">
 <meta name="description" content="Santuário Filhos do Pai — fé, amor e cuidado com a criação.">
 <title>Santuário Filhos do Pai</title>
-<link rel="icon" type="image/png" href="logo-santuario.png"> <title>Santuário Filhos do Pai</title>
+<link rel="icon" type="image/png" href="logo-santuario.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -227,21 +227,36 @@ body::before{content:"";position:fixed;top:0;left:0;width:var(--scroll-progress,
   .btn::after, .team-toggle::after { animation: none !important; }
 }
 
+/* ===== DOAÇÃO NO TOPO ===== */
+.donation{padding:24px 17px 40px}
+.donation .section-title{font-size:clamp(28px,5vw,40px);line-height:1.2;margin-top:2px}
+.donation-box p{font-size:16px;margin:8px auto 0}
+.donation .pix-area{margin-top:16px;padding:16px}
+.donation .pix-area img{width:min(230px,100%);margin:8px auto 12px}
+.donation .pix-area .small{font-size:13px;line-height:1.45;margin-top:10px}
+@media(max-width:520px){.donation .pix-area .small{padding:0 40px}}
+
 </style>
 </head>
 <body>
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#inicio"><img src="logo-santuario.png" alt="Santuário Filhos do Pai"></a>
+    <a class="brand" href="#doacao"><img src="logo-santuario.png" alt="Santuário Filhos do Pai"></a>
     <div class="links">
-      <a href="#sobre">Sobre</a><a href="#oracoes">Orações</a><a href="#galeria">Animais</a><a href="#doacao">Doações</a><a href="#equipe">Equipe</a><a href="#instagram">Instagram</a>
+      <a href="#doacao">Doações</a><a href="#sobre">Sobre</a><a href="#oracoes">Orações</a><a href="#galeria">Animais</a><a href="#equipe">Equipe</a><a href="#instagram">Instagram</a>
     </div>
     <button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#sobre">Sobre</a><a href="#oracoes">Orações</a><a href="#galeria">Animais</a><a href="#doacao">Doações</a><a href="#equipe">Equipe</a><a href="#instagram">Instagram</a>
+    <a href="#doacao">Doações</a><a href="#sobre">Sobre</a><a href="#oracoes">Orações</a><a href="#galeria">Animais</a><a href="#equipe">Equipe</a><a href="#instagram">Instagram</a>
   </div>
 </nav>
+
+<section class="donation" id="doacao"><div class="donation-box">
+  <span class="section-label">Contribua</span><h2 class="section-title">Ajude o Santuário</h2>
+  <p>Sua doação ajuda a cuidar dos animais — ração, veterinário e amor.</p>
+  <div class="pix-area show" id="pixArea"><strong>PIX do Santuário</strong><img src="Ian/pix.jpeg" alt="QR Code para doação PIX"><div class="pix-key"><code id="pixKey">santuariofilhosdopai@gmail.com</code><button class="copy" id="copyBtn">Copiar</button></div><p class="small" id="copyStatus">Aponte a câmera do celular para o QR Code ou copie a chave.</p></div>
+</div></section>
 
 <header class="hero" id="inicio">
   <div class="hero-content">
@@ -280,13 +295,6 @@ body::before{content:"";position:fixed;top:0;left:0;width:var(--scroll-progress,
   <p class="gallery-note">🐴 Ajude esses animais, eles precisam da sua ajuda!</p>
 </div></section>
 
-<section class="donation" id="doacao"><div class="donation-box">
-  <span class="section-label">Contribua</span><h2 class="section-title">Ajude o Santuário</h2>
-  <p>Sua doação ajuda a cuidar dos animais — ração, veterinário e amor.</p>
-  <button class="btn" id="pixBtn">↓ Doar com PIX</button>
-  <div class="pix-area" id="pixArea"><strong>PIX do Santuário</strong><img src="Ian/pix.jpeg" alt="QR Code para doação PIX"><div class="pix-key"><code id="pixKey">santuariofilhosdopai@gmail.com</code><button class="copy" id="copyBtn">Copiar</button></div><p class="small" id="copyStatus">Aponte a câmera do celular para o QR Code ou copie a chave.</p></div>
-</div></section>
-
 <section class="team" id="equipe"><div class="section-inner">
   <span class="section-label">Quem cuida</span><h2 class="section-title">Equipe do Santuário</h2>
   <div class="team-grid">
@@ -318,14 +326,6 @@ body::before{content:"";position:fixed;top:0;left:0;width:var(--scroll-progress,
 const menuBtn=document.getElementById('menuBtn'),mobileMenu=document.getElementById('mobileMenu');
 menuBtn.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
 mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
-const pixBtn=document.getElementById('pixBtn'),pixArea=document.getElementById('pixArea');
-pixBtn.addEventListener('click',()=>{
-  const opening=!pixArea.classList.contains('show');
-  pixArea.classList.toggle('show',opening);
-  pixBtn.textContent=opening?'✕ Fechar PIX':'▦ Doar com PIX';
-  pixBtn.classList.remove('clicked'); void pixBtn.offsetWidth; pixBtn.classList.add('clicked');
-  
-});
 document.getElementById('copyBtn').addEventListener('click',async()=>{const key=document.getElementById('pixKey').textContent;try{await navigator.clipboard.writeText(key);document.getElementById('copyStatus').textContent='Chave PIX copiada! Obrigado por ajudar. ❤️';}catch{document.getElementById('copyStatus').textContent='Selecione e copie a chave PIX manualmente.';}});
 const teamBtn=document.getElementById('teamBtn'),extra=document.getElementById('extraTeam');
 teamBtn.addEventListener('click',()=>{
@@ -351,7 +351,8 @@ document.querySelectorAll('.btn,.team-toggle,.instagram').forEach(button=>{
 
 
 // Animações ao entrar na tela + barra de progresso
-const revealItems = document.querySelectorAll('section, .card, .member, .photo, .gallery-note, .donation-box, .hero-content');
+// (a doação fica de fora para aparecer imediatamente)
+const revealItems = document.querySelectorAll('section:not(#doacao), .card, .member, .photo, .gallery-note, .hero-content');
 revealItems.forEach((el, index) => {
   if (!el.classList.contains('hero-content')) el.classList.add('reveal');
   if (index % 3 === 1) el.classList.add('reveal-delay-1');
