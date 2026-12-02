@@ -231,7 +231,9 @@ body::before{content:"";position:fixed;top:0;left:0;width:var(--scroll-progress,
 .donation{padding:24px 17px 40px}
 .donation .section-title{font-size:clamp(28px,5vw,40px);line-height:1.2;margin-top:2px}
 .donation-box p{font-size:16px;margin:8px auto 0}
-.donation .pix-area{margin-top:16px;padding:16px}
+.donation #pixBtn{margin-top:18px}
+.donation .pix-area{display:block;visibility:hidden;margin-top:0;padding:0 16px;border-width:0}
+.donation .pix-area.show{visibility:visible;margin-top:18px;padding:16px;border-width:1px}
 .donation .pix-area img{width:min(230px,100%);margin:8px auto 12px}
 .donation .pix-area .small{font-size:13px;line-height:1.45;margin-top:10px}
 @media(max-width:520px){.donation .pix-area .small{padding:0 40px}}
@@ -255,7 +257,8 @@ body::before{content:"";position:fixed;top:0;left:0;width:var(--scroll-progress,
 <section class="donation" id="doacao"><div class="donation-box">
   <span class="section-label">Contribua</span><h2 class="section-title">Ajude o Santuário</h2>
   <p>Sua doação ajuda a cuidar dos animais — ração, veterinário e amor.</p>
-  <div class="pix-area show" id="pixArea"><strong>PIX do Santuário</strong><img src="Ian/pix.jpeg" alt="QR Code para doação PIX"><div class="pix-key"><code id="pixKey">santuariofilhosdopai@gmail.com</code><button class="copy" id="copyBtn">Copiar</button></div><p class="small" id="copyStatus">Aponte a câmera do celular para o QR Code ou copie a chave.</p></div>
+  <button class="btn" id="pixBtn" aria-expanded="false" aria-controls="pixArea">↓ Doar com PIX</button>
+  <div class="pix-area" id="pixArea"><strong>PIX do Santuário</strong><img src="Ian/pix.jpeg" alt="QR Code para doação PIX"><div class="pix-key"><code id="pixKey">santuariofilhosdopai@gmail.com</code><button class="copy" id="copyBtn">Copiar</button></div><p class="small" id="copyStatus">Aponte a câmera do celular para o QR Code ou copie a chave.</p></div>
 </div></section>
 
 <header class="hero" id="inicio">
@@ -326,6 +329,14 @@ body::before{content:"";position:fixed;top:0;left:0;width:var(--scroll-progress,
 const menuBtn=document.getElementById('menuBtn'),mobileMenu=document.getElementById('mobileMenu');
 menuBtn.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
 mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+const pixBtn=document.getElementById('pixBtn'),pixArea=document.getElementById('pixArea');
+pixBtn.addEventListener('click',()=>{
+  const opening=!pixArea.classList.contains('show');
+  pixArea.classList.toggle('show',opening);
+  pixBtn.setAttribute('aria-expanded',opening);
+  pixBtn.textContent=opening?'✕ Fechar PIX':'↓ Doar com PIX';
+  pixBtn.classList.remove('clicked'); void pixBtn.offsetWidth; pixBtn.classList.add('clicked');
+});
 document.getElementById('copyBtn').addEventListener('click',async()=>{const key=document.getElementById('pixKey').textContent;try{await navigator.clipboard.writeText(key);document.getElementById('copyStatus').textContent='Chave PIX copiada! Obrigado por ajudar. ❤️';}catch{document.getElementById('copyStatus').textContent='Selecione e copie a chave PIX manualmente.';}});
 const teamBtn=document.getElementById('teamBtn'),extra=document.getElementById('extraTeam');
 teamBtn.addEventListener('click',()=>{
